@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(!!localStorage.getItem('mh_token'));
   const connect = useCallback(() => {
     socket?.disconnect();
-    socket = io(import.meta.env.VITE_SOCKET_URL || undefined, { auth: { token: localStorage.getItem('mh_token') } });
+    socket = io(import.meta.env.VITE_SOCKET_URL || 'https://mail-margeting-b.onrender.com', { auth: { token: localStorage.getItem('mh_token') } });
   }, []);
   useEffect(() => {
     if (!localStorage.getItem('mh_token')) return;

@@ -1,5 +1,6 @@
 import axios from 'axios';
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api/v1', timeout: 120000 });
+const defaultApiUrl = 'https://mail-margeting-b.onrender.com/api/v1';
+export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || defaultApiUrl, timeout: 120000 });
 api.interceptors.request.use((c) => { const t = localStorage.getItem('mh_token'); if (t) c.headers.Authorization = `Bearer ${t}`; return c; });
 api.interceptors.response.use((r) => r, (e) => {
   if (e.response?.status === 401 && !/\/auth\/(login|register)/.test(e.config?.url || '')) { localStorage.removeItem('mh_token'); if (!location.pathname.startsWith('/login')) location.href = '/login'; }
